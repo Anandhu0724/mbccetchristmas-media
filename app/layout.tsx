@@ -1,10 +1,10 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Italiana, Noto_Sans_Malayalam } from 'next/font/google'
+import { Mountains_of_Christmas, Noto_Sans_Malayalam } from 'next/font/google'
 import { PwaRegister } from '@/components/pwa-register'
 import './globals.css'
 
-const italiana = Italiana({ subsets: ['latin'], weight: '400', variable: '--font-display' })
+const holidayDisplay = Mountains_of_Christmas({ subsets: ['latin'], weight: '700', variable: '--font-display' })
 const notoMalayalam = Noto_Sans_Malayalam({ subsets: ['malayalam'], variable: '--font-malayalam' })
 
 export const metadata: Metadata = {
@@ -18,5 +18,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#123b30', width: 'device-width', initialScale: 1 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className="bg-background"><body className={`${italiana.variable} ${notoMalayalam.variable} font-sans antialiased`}>{children}<PwaRegister />{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en" className="bg-background"><body className={`${holidayDisplay.variable} ${notoMalayalam.variable} font-sans antialiased`}>{children}<PwaRegister />{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }
