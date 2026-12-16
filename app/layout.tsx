@@ -9,9 +9,9 @@ const notoMalayalam = Noto_Sans_Malayalam({ subsets: ['malayalam'], variable: '-
 
 export const metadata: Metadata = {
   title: 'MBC Christmas Diary | Season’s Greetings from Peermade',
-  description: 'Share a Christmas wish, frame a memory, and celebrate the season with the MBCCET family in Peermade.',
+  description: 'Share a Christmas wish, upload and crop a photo, and celebrate the season with the MBCCET family in Peermade.',
   icons: { icon: '/mbc-college-crest.png', apple: '/mbc-college-crest.png' },
-  openGraph: { title: 'MBC Christmas Diary', description: 'Christmas wishes from our MBC family in the hills of Peermade.', images: ['/mbc-campus.jpg'] },
+  openGraph: { title: 'MBC Christmas Diary', description: 'Christmas wishes and photo memories from our MBC family in the hills of Peermade.' },
   manifest: '/manifest.webmanifest',
 }
 

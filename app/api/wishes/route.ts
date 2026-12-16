@@ -18,7 +18,7 @@ const isBlocked = (value: string) => blockedTerms.some((term) => new RegExp(`(^|
 const toClient = (row: typeof christmasWishes.$inferSelect, ownerToken?: string) => ({
   id: row.id, name: row.name, role: row.role, department: row.department,
   year: row.year ?? undefined, batch: row.batch ?? undefined, position: row.position ?? undefined,
-  wish: row.wish, photo: row.photo, createdAt: row.createdAt.toISOString(), reactions: row.reactions,
+  wish: row.wish, photo: row.photo === '/mbc-campus.jpg' ? '' : row.photo, createdAt: row.createdAt.toISOString(), reactions: row.reactions,
   owned: ownerToken ? row.deviceTokenHash === ownerToken : false, featured: row.featured,
 })
 
@@ -43,11 +43,10 @@ export async function POST(request: Request) {
     const wish = typeof payload.wish === 'string' ? payload.wish.trim() : ''
     const role = payload.role
     const department = payload.department
-    const photo = typeof payload.photo === 'string' ? payload.photo : '/mbc-campus.jpg'
+    const photo = typeof payload.photo === 'string' ? payload.photo : ''
     if (name.length < 1 || name.length > 80 || wish.length < 1 || wish.length > 600 || !validRoles.includes(role as typeof validRoles[number]) || !departments.includes(department as typeof departments[number])) return json({ error: 'Please check your name, department, and wish (up to 600 characters).' }, 400)
     if (isBlocked(name) || isBlocked(wish)) return json({ error: 'Please keep it kind 🎄' }, 422)
-    if (payload.consent !== true) return json({ error: 'Please give permission to display your photo and wish.' }, 400)
-    if (photo.length > 900_000 || (!photo.startsWith('data:image/webp;base64,') && !photo.startsWith('/'))) return json({ error: 'Please choose an image under 650 KB.' }, 413)
+    if (photo.length > 900_000 || (photo !== '' && !photo.startsWith('data:image/webp;base64,'))) return json({ error: 'Please choose an image under 650 KB.' }, 413)
     const recent = await db.select({ id: christmasWishes.id }).from(christmasWishes).where(and(eq(christmasWishes.deviceTokenHash, token), gte(christmasWishes.createdAt, new Date(Date.now() - 60 * 60 * 1000)))).limit(3)
     if (recent.length >= 3) return json({ error: 'You’ve reached the 3 wishes per hour limit. Please try again later.' }, 429)
     const row = { id: crypto.randomUUID(), name, role: role as string, department: department as string, year: typeof payload.year === 'string' ? payload.year.slice(0, 32) : null, batch: typeof payload.batch === 'string' ? payload.batch.slice(0, 50) : null, position: typeof payload.position === 'string' ? payload.position.slice(0, 60) : null, wish, photo, deviceTokenHash: token }

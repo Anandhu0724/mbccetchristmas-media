@@ -11,7 +11,7 @@ export const christmasWishes = pgTable('christmas_wishes', {
   batch: text('batch'),
   position: text('position'),
   wish: text('wish').notNull(),
-  photo: text('photo').notNull().default('/mbc-campus.jpg'),
+  photo: text('photo').notNull().default(''),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   reactions: jsonb('reactions').$type<ReactionCounts>().notNull().default({ '🎄': 0, '❤️': 0, '🎅': 0, '✨': 0 }),
   deviceTokenHash: text('device_token_hash').notNull(),

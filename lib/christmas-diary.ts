@@ -1,5 +1,5 @@
 export type Role = 'Student' | 'Alumni' | 'Faculty'
-export type Department = 'S&H' | 'CSE' | 'CSE (AI)' | 'ECE' | 'EEE' | 'CE' | 'ME'
+export type Department = 'S&H' | 'CSE' | 'CSE (AI)' | 'ECE' | 'EEE' | 'CE' | 'ME' | 'Office'
 export type Reaction = '🎄' | '❤️' | '🎅' | '✨'
 export type DiaryEntry = {
   id: string
@@ -17,7 +17,7 @@ export type DiaryEntry = {
   featured?: boolean
 }
 
-export const departments: Department[] = ['S&H', 'CSE', 'CSE (AI)', 'ECE', 'EEE', 'CE', 'ME']
+export const departments: Department[] = ['S&H', 'CSE', 'CSE (AI)', 'ECE', 'EEE', 'CE', 'ME', 'Office']
 export const reactions: Reaction[] = ['🎄', '❤️', '🎅', '✨']
 
 export function getDeviceToken(): string {
