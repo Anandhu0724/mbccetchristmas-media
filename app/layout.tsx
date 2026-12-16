@@ -11,7 +11,23 @@ export const metadata: Metadata = {
   title: 'MBC Christmas Diary | Season’s Greetings from Peermade',
   description: 'Share a Christmas wish, upload and crop a photo, and celebrate the season with the MBCCET family in Peermade.',
   icons: { icon: '/mbc-college-crest.png', apple: '/mbc-college-crest.png' },
-  openGraph: { title: 'MBC Christmas Diary', description: 'Christmas wishes and photo memories from our MBC family in the hills of Peermade.' },
+  openGraph: {
+    type: 'website',
+    title: 'MBC Christmas Diary | Merry Christmas',
+    description: 'Share Christmas wishes and photo memories with the MBCCET family in Peermade.',
+    images: [{
+      url: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/meta-hUeWCqJo76crlYXRuOQAyIyW1XAZno.png',
+      width: 1200,
+      height: 630,
+      alt: 'Merry Christmas greeting over a photo of the MBCCET campus.',
+    }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'MBC Christmas Diary | Merry Christmas',
+    description: 'Share Christmas wishes and photo memories with the MBCCET family in Peermade.',
+    images: ['https://hebbkx1anhila5yf.public.blob.vercel-storage.com/meta-hUeWCqJo76crlYXRuOQAyIyW1XAZno.png'],
+  },
   manifest: '/manifest.webmanifest',
 }
 
