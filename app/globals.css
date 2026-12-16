@@ -392,3 +392,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 @media (max-width: 1000px) { .hero-globe-art { top: 250px; width: clamp(260px, 35vw, 340px); } }
 @media (max-width: 650px) { .hero-globe-art { top: 285px; width: min(66vw, 290px); } }
+
+/* Match neighboring edge colors so the section gradients flow together without seams. */
+.motto-ribbon { background: radial-gradient(ellipse at 16% 52%, rgb(116 47 36 / 36%), transparent 38%), radial-gradient(ellipse at 84% 48%, rgb(27 74 54 / 35%), transparent 42%), linear-gradient(180deg, #10251e 0%, #4a0d0d 32%, #321916 68%, #17382c 100%); }
+.about-strip { background: linear-gradient(180deg, #0d1f1b 0%, #395542 12%, #e4d7bf 28%, #f1eadc 44%); }
+@media (max-width: 650px) { .about-strip { padding-top: 124px; } }
+.join-qr { background: radial-gradient(ellipse at 12% 46%, rgb(49 76 57 / 50%), transparent 44%), radial-gradient(ellipse at 87% 52%, rgb(49 76 57 / 42%), transparent 46%), linear-gradient(180deg, #f1eadc 0%, #b6b99e 20%, #3e604a 52%, #0b251d 90%); }
